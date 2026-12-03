@@ -1,0 +1,184 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  padding: 24px 16px;
+  background: #f1f3f5;
+  color: #212529;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 16px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+}
+
+.contadores,
+.porcentaje {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.barra {
+  flex-shrink: 0;
+  height: 12px;
+  margin: 14px 0 8px;
+  background: #e9ecef;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra__relleno {
+  width: 0;
+  height: 100%;
+  background: #1971c2;
+  transition: width 0.3s ease;
+}
+
+.formulario {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.formulario input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+.formulario input:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #74c0fc;
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: #e03131;
+}
+
+.error:empty {
+  display: none;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.tarea__texto {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tarea__acciones {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tarea.completada {
+  background: #ebfbee;
+}
+
+.tarea.completada .tarea__texto {
+  text-decoration: line-through;
+  color: #868e96;
+}
+
+.vacio {
+  margin: 18px 0 0;
+  text-align: center;
+  color: #868e96;
+}
+
+.btn {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn--primario,
+.btn--completar {
+  background: #1971c2;
+}
+
+.btn--eliminar {
+  background: #e03131;
+}
+
+.btn--primario {
+  padding: 12px 24px;
+  font-size: 1rem;
+}
+
+.btn:disabled {
+  background: #dee2e6;
+  color: #868e96;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 16px;
+  }
+
+  .formulario {
+    gap: 8px;
+  }
+
+  .btn--primario {
+    padding: 12px 16px;
+  }
+
+  .tarea {
+    flex-wrap: wrap;
+  }
+
+  .tarea__texto {
+    flex-basis: 100%;
+  }
+}
