@@ -1,9 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Lista de tareas con progreso</title>
   </head>
-  <body></body>
+  <body>
+    <main class="app">
+      <h1>Lista de tareas</h1>
+
+      <p id="contadores" class="contadores">
+        Total: 0 | Completadas: 0 | Pendientes: 0
+      </p>
+
+      <div
+        id="barra"
+        class="barra"
+        role="progressbar"
+        aria-label="Progreso de tareas"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div id="relleno" class="barra__relleno"></div>
+      </div>
+      <p id="porcentaje" class="porcentaje">0 % completado</p>
+
+      <div class="formulario">
+        <input
+          id="campo-tarea"
+          type="text"
+          placeholder="Escribe una tarea..."
+          aria-label="Nueva tarea"
+          autocomplete="off"
+        />
+        <button id="btn-agregar" class="btn btn--primario" type="button">
+          Agregar
+        </button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+
+      <ul id="lista" class="lista"></ul>
+      <p id="vacio" class="vacio">No hay tareas registradas</p>
+    </main>
+  </body>
 </html>
